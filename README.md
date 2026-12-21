@@ -77,6 +77,10 @@ Exit code: `0` target level reached, `1` not reached, `2` usage error. You can u
 - **Cumulative score** = the same, from M up to the level.
 - **A level is reached** when every automatic check from M up to that level is compliant and none was skipped.
 
+**Containers.** In a container (LXC, Docker, Podman, systemd-nspawn), the kernel, boot chain and hardware belong to the host.
+The script detects it and reports those recommendations as N/A (R1 to R11, R14 to R27, R29, R45 to R49, R73);
+the level it computes then covers the container's own scope only. Audit the host separately.
+
 ## Dependencies
 
 Required, as found on any Linux base system:
